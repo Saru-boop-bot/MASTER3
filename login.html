@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Portal Login</title>
+</head>
+<body>
+
+<h2>Student Portal</h2>
+
+<input type="email" id="email" placeholder="Enter Email">
+<br><br>
+
+<input type="password" id="password" placeholder="Enter Password">
+<br><br>
+
+<button id="signup">Sign Up</button>
+<button id="login">Login</button>
+
+<p id="message"></p>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB7k8ukiVdCRPEmgcz9ImOX0xrMErYpLKg",
+  authDomain: "login-system-10263.firebaseapp.com",
+  projectId: "login-system-10263",
+  storageBucket: "login-system-10263.firebasestorage.app",
+  messagingSenderId: "961142756961",
+  appId: "1:961142756961:web:584c37262dbe329d8e7c20",
+  measurementId: "G-TYLRFX4FM2"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const message = document.getElementById("message");
+
+document.getElementById("signup").onclick = async () => {
+  try {
+    await createUserWithEmailAndPassword(
+      auth, email.value, password.value
+    );
+    message.textContent = "Account created successfully!";
+  } catch (error) {
+    message.textContent = error.message;
+  }
+};
+
+document.getElementById("login").onclick = async () => {
+  try {
+    await signInWithEmailAndPassword(
+      auth, email.value, password.value
+    );
+    message.textContent = "Login successful!";
+  } catch (error) {
+    message.textContent = error.message;
+  }
+};
+</script>
+
+</body>
+</html>
